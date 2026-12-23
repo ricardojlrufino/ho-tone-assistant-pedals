@@ -49,6 +49,8 @@ export interface EffectParameterDef {
   optionValues?: number[]
   step?: number
   unit?: string
+  /** Passo fracionário enviável mesmo sem `capabilities.fractionalParams` (efeitos VFX). */
+  fractional?: boolean
   /** Escala só de exibição: o valor cru (`min`-`max`) mapeia linearmente para `display.min`-`display.max` (ex: HighCut do Blackbox, 0-100 = 5k-18k Hz). */
   display?: { min: number; max: number }
 }
@@ -158,7 +160,25 @@ export interface DeviceAiConfig {
 /** Como a mensagem sai do app: `midi` = Web MIDI/USB, `ble` = Web Bluetooth. */
 export type CommandTransport = 'midi' | 'ble'
 
+/** Blocos dos efeitos VFX (`vfx-guitar-plugin-spec`). */
+export type VfxBlock = 'gate' | 'pre' | 'wah' | 'drive' | 'amp' | 'eq' | 'mod' | 'delay' | 'reverb'
+
+/** Ajustes da consulta de efeitos VFX, que o app faz sozinho; sem eles valem os padrões da especificação. */
+export interface DeviceVfxConfig {
+  /** Bytes de TOTAL/OFF no frame (`midi.length_bytes` do target); padrão 3. */
+  lengthBytes?: 2 | 3
+  /** Comando que abre a sessão antes das consultas (`midi.open_command`). */
+  openCommand?: number
+  /** Slot de cada bloco, quando os ids de slot do pedal não são os usuais; `null` = bloco sem suporte. */
+  slots?: Partial<Record<VfxBlock, SlotId | null>>
+  /** Completa o efeito com o que o comando nativo precisa; `null` = o protocolo não alcança esse efeito. */
+  adapt?: (effect: EffectDef) => EffectDef | null
+}
+
 export interface DeviceProfile {
+  vfx?: DeviceVfxConfig
+  /** Troca os efeitos extras do catálogo (só quando o perfil consulta o catálogo por dentro). */
+  setExtraEffects?: (bySlot: Record<SlotId, EffectDef[]>) => void
   id: DeviceId
   name: string
   /** Casa com o nome da porta MIDI para auto-detecção. */

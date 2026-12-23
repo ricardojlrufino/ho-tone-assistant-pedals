@@ -46,6 +46,10 @@ Cada parâmetro (`EffectParameterDef`):
 
 Escolher um efeito não diz ao app quais valores o pedal passa a ter: o app usa os `default` do catálogo. Se o pedal carrega outros, ligue `sync.resyncOnEffectChange` para reler o estado depois.
 
+### Efeitos extras (VFX)
+
+O app consulta sozinho os efeitos VFX do pedal e os soma ao catálogo, num grupo `VFX`; o plugin não precisa fazer nada. O campo opcional `vfx` ajusta a consulta: `lengthBytes` (2 ou 3, padrão 3), `openCommand`, `slots` (bloco VFX → `id` de slot, quando os ids não são os usuais; `null` desliga o bloco) e `adapt(effect)`, que completa o efeito para o comando nativo ou devolve `null` se o protocolo não o alcança. O controle usa os `commands` do próprio plugin, com o identificador VFX como `effectCode`.
+
 ## Presets
 
 | Campo | Descrição |

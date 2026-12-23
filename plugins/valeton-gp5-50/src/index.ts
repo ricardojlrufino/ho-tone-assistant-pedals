@@ -83,6 +83,8 @@ function createGp5Profile(device: Gp5Device): DeviceProfile {
     minPreset: MIN_PRESET,
     maxPreset: MAX_PRESET,
     presetNameLength: PRESET_NAME_LENGTH,
+    // O protocolo endereça 8 parâmetros por bloco.
+    vfx: { adapt: (effect) => ({ ...effect, parameters: effect.parameters.filter((p) => p.index < 8) }) },
     capabilities: {
       reorder: false,
       presetFiles: false,
