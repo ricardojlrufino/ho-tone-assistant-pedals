@@ -1,0 +1,9 @@
+{
+  "id": "matribox2-waveod",
+  "name": "Matribox II Pro (waveod)",
+  "version": "0.2.0",
+  "apiVersion": 1,
+  "entry": "index.js",
+  "description": "Sonicake Matribox II Pro com waveod 0.6: ler e trocar preset, cadeia, efeitos, knobs, volume, salvar e IA (experimental).",
+  "devices": ["matribox2-waveod"]
+}

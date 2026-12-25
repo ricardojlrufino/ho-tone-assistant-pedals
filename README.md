@@ -34,7 +34,7 @@ No app, abra **Instalar novo Pedal** (`#plugins`) → **Instalar de uma pasta…
 
 | Pasta | O que é |
 |---|---|
-| [`plugins/`](plugins) | Plugins prontos. Hoje: [`valeton-gp5-50`](plugins/valeton-gp5-50) (Valeton GP-5 e GP-50, experimental). |
+| [`plugins/`](plugins) | Plugins prontos. Hoje: [`valeton-gp5-50`](plugins/valeton-gp5-50) (Valeton GP-5 e GP-50, experimental) e [`matribox2-waveod`](plugins/matribox2-waveod) (Sonicake Matribox II Pro com waveod, experimental). |
 | [`templates/pedal/`](templates/pedal) | Template de um pedal novo, que compila e passa nos testes. |
 | [`sdk/`](sdk) | Os tipos do contrato com o app (`DeviceProfile` e companhia) e código compartilhado (ícones, trechos de prompt). |
 | [`docs/`](docs) | Guias para quem vai criar um pedal novo. |
